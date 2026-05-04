@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Ti ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      cursor: default;
+    }
+
+    /* ── SKY ── */
+    #sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #0d0630 0%,
+        #1a0845 8%,
+        #3d0f6e 18%,
+        #7a1f6e 30%,
+        #c0395a 44%,
+        #e8693a 58%,
+        #f5a63d 70%,
+        #fdd17a 82%,
+        #ffe8a0 100%
+      );
+      animation: skyShift 8s ease-out forwards;
+    }
+
+    @keyframes skyShift {
+      0%   { filter: brightness(0.3); }
+      100% { filter: brightness(1); }
+    }
+
+    /* ── STARS ── */
+    .stars {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 50%;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle 3s infinite ease-in-out alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to   { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* ── SUN ── */
+    #sun {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff9c4 0%, #ffd54f 40%, #ff8f00 80%, #e65100 100%);
+      box-shadow:
+        0 0 40px 15px #ffcc0288,
+        0 0 100px 40px #ff660044,
+        0 0 180px 60px #ff330022;
+      animation: sunRise 8s ease-out forwards;
+    }
+    @keyframes sunRise {
+      0%   { bottom: 28%; opacity: 0.5; }
+      100% { bottom: 30%; opacity: 1; }
+    }
+
+    /* ── SUN RAYS ── */
+    #rays {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      animation: rotateSlow 20s linear infinite;
+      pointer-events: none;
+    }
+    .ray {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200px;
+      height: 2px;
+      transform-origin: 0 50%;
+      background: linear-gradient(to right, rgba(255,220,50,0.5), transparent);
+    }
+    @keyframes rotateSlow { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
+
+    /* ── HORIZON GLOW ── */
+    #glow {
+      position: absolute;
+      bottom: 26%;
+      left: 0; right: 0;
+      height: 120px;
+      background: radial-gradient(ellipse 70% 100% at 50% 100%, #ffa72688 0%, transparent 80%);
+      pointer-events: none;
+    }
+
+    /* ── MOUNTAINS ── */
+    #mountains {
+      position: absolute;
+      bottom: 22%;
+      left: 0; right: 0;
+      height: 220px;
+      pointer-events: none;
+    }
+
+    /* ── GROUND ── */
+    #ground {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 26%;
+      background: linear-gradient(180deg, #1a3a0a 0%, #0e2205 100%);
+    }
+
+    /* ── GRASS TEXTURE ── */
+    #grass-top {
+      position: absolute;
+      bottom: 25%;
+      left: 0; right: 0;
+      height: 35px;
+      overflow: hidden;
+    }
+
+    /* ── FLOWERS ── */
+    #flowers {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 26%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* ── FIREFLIES ── */
+    .firefly {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #ffffaa;
+      box-shadow: 0 0 6px 3px #ffff6688;
+      animation: flyAround linear infinite;
+      opacity: 0;
+    }
+    @keyframes flyAround {
+      0%   { opacity: 0; transform: translate(0,0); }
+      10%  { opacity: 0.9; }
+      50%  { opacity: 0.5; transform: translate(var(--dx), var(--dy)); }
+      90%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(calc(var(--dx)*2), 0); }
+    }
+
+    /* ── LETTER ── */
+    #envelope-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: floatIn 2s 1s ease-out both;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translate(-50%, -30%); }
+      to   { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    #envelope {
+      width: 120px;
+      height: 85px;
+      cursor: pointer;
+      position: relative;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+      transition: transform 0.3s ease;
+    }
+    #envelope:hover { transform: scale(1.08) rotate(-2deg); }
+
+    .env-hint {
+      color: #ffeebb;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      letter-spacing: 0.05em;
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { opacity: 0.7; } to { opacity: 1; }
+    }
+
+    /* ── MODAL ── */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    #overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #letter-card {
+      background: linear-gradient(145deg, #fffdf5, #fef3d8);
+      border: 1.5px solid #e8c87a;
+      border-radius: 4px;
+      padding: 48px 44px;
+      max-width: 520px;
+      width: 90%;
+      position: relative;
+      box-shadow:
+        0 0 0 8px rgba(232,200,122,0.15),
+        0 20px 60px rgba(0,0,0,0.4);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    #overlay.open #letter-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .letter-deco-top {
+      text-align: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #c0845a;
+      letter-spacing: 0.3em;
+    }
+
+    #letter-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #8b3a3a;
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    #letter-card p {
+      font-size: 1.13rem;
+      line-height: 1.9;
+      color: #3d2b1f;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .letter-ps {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #7a4a3a;
+      font-style: italic;
+    }
+
+    .letter-sign {
+      margin-top: 28px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #8b3a3a;
+    }
+
+    #close-btn {
+      position: absolute;
+      top: 14px; right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #c0845a;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #close-btn:hover { transform: rotate(90deg) scale(1.2); }
+
+    .letter-deco-line {
+      border: none;
+      border-top: 1px solid #e8c87a;
+      margin: 18px 0;
+    }
+
+    /* ── CONFETTI HEARTS ── */
+    .heart-fall {
+      position: fixed;
+      top: -20px;
+      font-size: 1.2rem;
+      z-index: 300;
+      pointer-events: none;
+      animation: heartFall linear forwards;
+    }
+    @keyframes heartFall {
+      0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sky -->
+<div id="sky"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Sun + rays -->
+<div id="rays"></div>
+<div id="sun"></div>
+<div id="glow"></div>
+
+<!-- Mountains SVG -->
+<svg id="mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- far mountains -->
+  <polygon points="0,220 200,60 380,160 560,40 740,140 900,30 1080,130 1260,50 1440,120 1440,220" fill="#2d1b4e" opacity="0.7"/>
+  <!-- mid mountains -->
+  <polygon points="0,220 160,110 320,180 480,80 640,170 800,70 960,160 1120,90 1280,150 1440,100 1440,220" fill="#1a2a0a" opacity="0.85"/>
+  <!-- near hills -->
+  <polygon points="0,220 0,170 80,130 200,160 360,110 520,145 680,105 840,140 1000,100 1160,138 1320,108 1440,130 1440,220" fill="#152305"/>
+</svg>
+
+<!-- Ground -->
+<div id="ground"></div>
+
+<!-- Grass top edge -->
+<svg id="grass-top" viewBox="0 0 1440 35" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,35 Q10,10 20,25 Q30,5 40,25 Q55,8 65,28 Q78,5 90,25 Q105,8 115,25 Q130,5 145,28 Q158,5 172,22 Q185,8 198,26 Q210,5 224,25 Q238,8 250,27 Q262,5 278,25 Q292,8 305,26 Q320,5 335,25 Q348,8 360,26 Q374,5 388,24 Q400,8 415,25 Q428,5 445,26 Q458,8 472,26 Q485,5 500,25 Q514,8 528,26 Q542,5 556,26 Q570,8 585,25 Q598,5 612,26 Q625,8 640,25 Q655,5 668,26 Q682,8 695,25 Q710,5 724,26 Q738,8 752,25 Q766,5 780,26 Q793,8 808,25 Q822,5 836,26 Q850,8 864,25 Q878,5 892,26 Q906,8 920,25 Q934,5 948,26 Q962,8 976,25 Q990,5 1004,26 Q1018,8 1032,25 Q1046,5 1060,26 Q1074,8 1088,25 Q1102,5 1116,26 Q1130,8 1144,25 Q1158,5 1172,26 Q1186,8 1200,25 Q1214,5 1228,26 Q1242,8 1256,25 Q1270,5 1284,26 Q1298,8 1312,25 Q1326,5 1340,26 Q1354,8 1368,25 Q1382,5 1396,26 Q1410,8 1424,25 Q1435,8 1440,22 L1440,35 Z" fill="#1a3a0a"/>
+</svg>
+
+<!-- Flowers SVG -->
+<svg id="flowers" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Reusable flower shapes -->
+  </defs>
+
+  <!-- Stems and leaves (all grass / stems first) -->
+  <!-- We'll create many flowers scattered across -->
+
+  <!-- GROUP: left cluster -->
+  <g transform="translate(60,200)">
+    <!-- stem -->
+    <line x1="0" y1="0" x2="-5" y2="-70" stroke="#2d6a0f" stroke-width="2"/>
+    <!-- leaf -->
+    <ellipse cx="-12" cy="-40" rx="10" ry="4" fill="#3a8a15" transform="rotate(-30,-12,-40)"/>
+    <!-- flower: pink -->
+    <g transform="translate(-5,-72)">
+      <circle cx="0" cy="0" r="6" fill="#ff8fa3"/>
+      <ellipse cx="0" cy="-9" rx="4" ry="6" fill="#ffb3c6" opacity="0.9"/>
+      <ellipse cx="0" cy="9" rx="4" ry="6" fill="#ffb3c6" opacity="0.9"/>
+      <ellipse cx="-9" cy="0" rx="6" ry="4" fill="#ffb3c6" opacity="0.9"/>
+      <ellipse cx="9" cy="0" rx="6" ry="4" fill="#ffb3c6" opacity="0.9"/>
+      <ellipse cx="-6" cy="-6" rx="4" ry="6" fill="#ff8fa3" opacity="0.8" transform="rotate(-45,-6,-6)"/>
+      <ellipse cx="6" cy="-6" rx="4" ry="6" fill="#ff8fa3" opacity="0.8" transform="rotate(45,6,-6)"/>
+      <ellipse cx="-6" cy="6" rx="4" ry="6" fill="#ff8fa3" opacity="0.8" transform="rotate(45,-6,6)"/>
+      <ellipse cx="6" cy="6" rx="4" ry="6" fill="#ff8fa3" opacity="0.8" transform="rotate(-45,6,6)"/>
+      <circle cx="0" cy="0" r="4" fill="#ffd54f"/>
+    </g>
+  </g>
+
+  <g transform="translate(100,200)">
+    <line x1="0" y1="0" x2="4" y2="-55" stroke="#2d6a0f" stroke-width="2"/>
+    <ellipse cx="8" cy="-30" rx="9" ry="3.5" fill="#3a8a15" transform="rotate(25,8,-30)"/>
+    <!-- sunflower-ish -->
+    <g transform="translate(4,-58)">
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="0" cy="8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="-8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="-6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,-6,-6)"/>
+      <ellipse cx="6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,6,-6)"/>
+      <ellipse cx="-6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,-6,6)"/>
+      <ellipse cx="6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,6,6)"/>
+      <circle cx="0" cy="0" r="5" fill="#5d3a00"/>
+    </g>
+  </g>
+
+  <g transform="translate(140,200)">
+    <line x1="0" y1="0" x2="-3" y2="-80" stroke="#2d6a0f" stroke-width="2"/>
+    <ellipse cx="-10" cy="-50" rx="11" ry="4" fill="#2d6a0f" transform="rotate(-20,-10,-50)"/>
+    <!-- tall pink -->
+    <g transform="translate(-3,-83)">
+      <ellipse cx="0" cy="-10" rx="4.5" ry="8" fill="#f48fb1"/>
+      <ellipse cx="0" cy="10" rx="4.5" ry="8" fill="#f48fb1"/>
+      <ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#f48fb1"/>
+      <ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#f48fb1"/>
+      <ellipse cx="-7" cy="-7" rx="4.5" ry="8" fill="#e91e8c" opacity="0.8" transform="rotate(-45,-7,-7)"/>
+      <ellipse cx="7" cy="-7" rx="4.5" ry="8" fill="#e91e8c" opacity="0.8" transform="rotate(45,7,-7)"/>
+      <ellipse cx="-7" cy="7" rx="4.5" ry="8" fill="#e91e8c" opacity="0.8" transform="rotate(45,-7,7)"/>
+      <ellipse cx="7" cy="7" rx="4.5" ry="8" fill="#e91e8c" opacity="0.8" transform="rotate(-45,7,7)"/>
+      <circle cx="0" cy="0" r="5" fill="#fff9c4"/>
+    </g>
+  </g>
+
+  <!-- More flowers spread across -->
+  <!-- Red poppy at 220 -->
+  <g transform="translate(220,200)">
+    <line x1="0" y1="0" x2="5" y2="-60" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(5,-63)">
+      <ellipse cx="0" cy="-9" rx="5" ry="9" fill="#ef5350"/>
+      <ellipse cx="0" cy="9" rx="5" ry="9" fill="#ef5350"/>
+      <ellipse cx="-9" cy="0" rx="9" ry="5" fill="#e53935"/>
+      <ellipse cx="9" cy="0" rx="9" ry="5" fill="#e53935"/>
+      <circle cx="0" cy="0" r="4" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <!-- Lavender at 280 -->
+  <g transform="translate(280,200)">
+    <line x1="0" y1="0" x2="-2" y2="-75" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-2,-78)">
+      <ellipse cx="0" cy="-8" rx="3" ry="6" fill="#ce93d8"/>
+      <ellipse cx="-6" cy="-4" rx="3" ry="6" fill="#ba68c8" transform="rotate(-20,-6,-4)"/>
+      <ellipse cx="6" cy="-4" rx="3" ry="6" fill="#ba68c8" transform="rotate(20,6,-4)"/>
+      <ellipse cx="-4" cy="4" rx="3" ry="6" fill="#ab47bc" transform="rotate(-10,-4,4)"/>
+      <ellipse cx="4" cy="4" rx="3" ry="6" fill="#ab47bc" transform="rotate(10,4,4)"/>
+      <ellipse cx="0" cy="8" rx="3" ry="6" fill="#9c27b0"/>
+    </g>
+  </g>
+
+  <!-- White daisy 350 -->
+  <g transform="translate(350,200)">
+    <line x1="0" y1="0" x2="3" y2="-65" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(3,-68)">
+      <ellipse cx="0" cy="-10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="0" cy="10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="-10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <ellipse cx="10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <ellipse cx="-7" cy="-7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(-45,-7,-7)"/>
+      <ellipse cx="7" cy="-7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(45,7,-7)"/>
+      <ellipse cx="-7" cy="7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(45,-7,7)"/>
+      <ellipse cx="7" cy="7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(-45,7,7)"/>
+      <circle cx="0" cy="0" r="5" fill="#fbc02d"/>
+    </g>
+  </g>
+
+  <!-- More on right side -->
+  <g transform="translate(1050,200)">
+    <line x1="0" y1="0" x2="-4" y2="-68" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-4,-71)">
+      <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="#ffb3c6"/>
+      <ellipse cx="0" cy="9" rx="4.5" ry="8" fill="#ffb3c6"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4.5" fill="#ffb3c6"/>
+      <ellipse cx="9" cy="0" rx="8" ry="4.5" fill="#ffb3c6"/>
+      <ellipse cx="-6" cy="-6" rx="4.5" ry="8" fill="#ff8fa3" opacity="0.85" transform="rotate(-45,-6,-6)"/>
+      <ellipse cx="6" cy="-6" rx="4.5" ry="8" fill="#ff8fa3" opacity="0.85" transform="rotate(45,6,-6)"/>
+      <ellipse cx="-6" cy="6" rx="4.5" ry="8" fill="#ff8fa3" opacity="0.85" transform="rotate(45,-6,6)"/>
+      <ellipse cx="6" cy="6" rx="4.5" ry="8" fill="#ff8fa3" opacity="0.85" transform="rotate(-45,6,6)"/>
+      <circle cx="0" cy="0" r="4.5" fill="#ffd54f"/>
+    </g>
+  </g>
+
+  <g transform="translate(1120,200)">
+    <line x1="0" y1="0" x2="5" y2="-55" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(5,-58)">
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="0" cy="8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="-8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="-6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,-6,-6)"/>
+      <ellipse cx="6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,6,-6)"/>
+      <ellipse cx="-6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,-6,6)"/>
+      <ellipse cx="6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,6,6)"/>
+      <circle cx="0" cy="0" r="5" fill="#5d3a00"/>
+    </g>
+  </g>
+
+  <g transform="translate(1200,200)">
+    <line x1="0" y1="0" x2="-3" y2="-72" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-3,-75)">
+      <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#ef5350"/>
+      <ellipse cx="0" cy="9" rx="4" ry="8" fill="#ef5350"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4" fill="#e53935"/>
+      <ellipse cx="9" cy="0" rx="8" ry="4" fill="#e53935"/>
+      <circle cx="0" cy="0" r="4" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <g transform="translate(1310,200)">
+    <line x1="0" y1="0" x2="2" y2="-80" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(2,-83)">
+      <ellipse cx="0" cy="-10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="0" cy="10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="-10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <ellipse cx="10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <ellipse cx="-7" cy="-7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(-45,-7,-7)"/>
+      <ellipse cx="7" cy="-7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(45,7,-7)"/>
+      <ellipse cx="-7" cy="7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(45,-7,7)"/>
+      <ellipse cx="7" cy="7" rx="3.5" ry="9" fill="#f5f5f5" transform="rotate(-45,7,7)"/>
+      <circle cx="0" cy="0" r="5" fill="#fbc02d"/>
+    </g>
+  </g>
+
+  <g transform="translate(1380,200)">
+    <line x1="0" y1="0" x2="-2" y2="-62" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-2,-65)">
+      <ellipse cx="-6" cy="-4" rx="3" ry="6" fill="#ce93d8" transform="rotate(-20,-6,-4)"/>
+      <ellipse cx="6" cy="-4" rx="3" ry="6" fill="#ba68c8" transform="rotate(20,6,-4)"/>
+      <ellipse cx="0" cy="-8" rx="3" ry="6" fill="#ce93d8"/>
+      <ellipse cx="-4" cy="4" rx="3" ry="6" fill="#ab47bc" transform="rotate(-10,-4,4)"/>
+      <ellipse cx="4" cy="4" rx="3" ry="6" fill="#ab47bc" transform="rotate(10,4,4)"/>
+      <ellipse cx="0" cy="8" rx="3" ry="6" fill="#9c27b0"/>
+    </g>
+  </g>
+
+  <!-- Mid section flowers at 550, 700, 850, 950 -->
+  <g transform="translate(550,200)">
+    <line x1="0" y1="0" x2="3" y2="-58" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(3,-61)">
+      <ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="#ffb3c6"/>
+      <ellipse cx="0" cy="9" rx="4.5" ry="8" fill="#ffb3c6"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4.5" fill="#ffb3c6"/>
+      <ellipse cx="9" cy="0" rx="8" ry="4.5" fill="#ffb3c6"/>
+      <circle cx="0" cy="0" r="4.5" fill="#ffd54f"/>
+    </g>
+  </g>
+
+  <g transform="translate(700,200)">
+    <line x1="0" y1="0" x2="-4" y2="-72" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-4,-75)">
+      <ellipse cx="0" cy="-8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="0" cy="8" rx="3" ry="7" fill="#ffe082"/>
+      <ellipse cx="-8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="8" cy="0" rx="7" ry="3" fill="#ffe082"/>
+      <ellipse cx="-6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,-6,-6)"/>
+      <ellipse cx="6" cy="-6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,6,-6)"/>
+      <ellipse cx="-6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(45,-6,6)"/>
+      <ellipse cx="6" cy="6" rx="3" ry="7" fill="#ffcc02" transform="rotate(-45,6,6)"/>
+      <circle cx="0" cy="0" r="5" fill="#5d3a00"/>
+    </g>
+  </g>
+
+  <g transform="translate(860,200)">
+    <line x1="0" y1="0" x2="2" y2="-62" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(2,-65)">
+      <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#ef5350"/>
+      <ellipse cx="0" cy="9" rx="4" ry="8" fill="#ef5350"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4" fill="#e53935"/>
+      <ellipse cx="9" cy="0" rx="8" ry="4" fill="#e53935"/>
+      <circle cx="0" cy="0" r="4" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <g transform="translate(960,200)">
+    <line x1="0" y1="0" x2="-3" y2="-68" stroke="#2d6a0f" stroke-width="2"/>
+    <g transform="translate(-3,-71)">
+      <ellipse cx="0" cy="-10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="0" cy="10" rx="3.5" ry="9" fill="white"/>
+      <ellipse cx="-10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <ellipse cx="10" cy="0" rx="9" ry="3.5" fill="white"/>
+      <circle cx="0" cy="0" r="5" fill="#fbc02d"/>
+    </g>
+  </g>
+
+  <!-- Extra grass blades for texture -->
+  <g stroke="#2d6a0f" stroke-width="1.5" fill="none">
+    <path d="M180,200 Q185,175 178,155"/>
+    <path d="M185,200 Q192,172 188,148"/>
+    <path d="M430,200 Q438,178 432,158"/>
+    <path d="M436,200 Q442,172 440,152"/>
+    <path d="M620,200 Q626,178 620,160"/>
+    <path d="M626,200 Q633,175 629,158"/>
+    <path d="M780,200 Q786,178 782,160"/>
+    <path d="M1000,200 Q1006,178 1002,160"/>
+    <path d="M1170,200 Q1176,178 1172,162"/>
+    <path d="M1260,200 Q1266,178 1262,160"/>
+    <path d="M1440,200 Q1434,178 1436,160"/>
+    <path d="M0,200 Q5,178 2,160"/>
+  </g>
+</svg>
+
+<!-- Envelope / Letter -->
+<div id="envelope-wrap">
+  <svg id="envelope" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg" onclick="openLetter()">
+    <!-- envelope body -->
+    <rect x="2" y="18" width="116" height="65" rx="4" fill="#fef3d8" stroke="#e8c87a" stroke-width="1.5"/>
+    <!-- back fold lines -->
+    <line x1="2" y1="18" x2="60" y2="52" stroke="#e8c87a" stroke-width="1" opacity="0.5"/>
+    <line x1="118" y1="18" x2="60" y2="52" stroke="#e8c87a" stroke-width="1" opacity="0.5"/>
+    <!-- bottom triangle fold -->
+    <polygon points="2,83 60,50 118,83" fill="#fde8a8" stroke="#e8c87a" stroke-width="1"/>
+    <!-- left flap -->
+    <polygon points="2,18 2,83 38,52" fill="#fdd98a" stroke="#e8c87a" stroke-width="1"/>
+    <!-- right flap -->
+    <polygon points="118,18 118,83 82,52" fill="#fdd98a" stroke="#e8c87a" stroke-width="1"/>
+    <!-- top flap (closed) -->
+    <polygon points="2,18 118,18 60,54" fill="#ffe9a0" stroke="#e8c87a" stroke-width="1.5"/>
+    <!-- seal heart -->
+    <path d="M60,46 C60,46 53,40 53,35 C53,31 60,30 60,36 C60,30 67,31 67,35 C67,40 60,46 60,46Z" fill="#e91e63" opacity="0.9"/>
+    <!-- small decorative text -->
+    <text x="60" y="75" text-anchor="middle" font-size="8" fill="#c0845a" font-family="Georgia, serif" opacity="0.7">con amor ♡</text>
+  </svg>
+  <div class="env-hint">toca la carta amor</div>
+</div>
+
+<!-- Modal -->
+<div id="overlay" onclick="handleOverlayClick(event)">
+  <div id="letter-card">
+    <button id="close-btn" onclick="closeLetter()">✕</button>
+    <div class="letter-deco-top">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <h2>Mi flaca hermosa</h2>
+    <hr class="letter-deco-line"/>
+    <p>
+      Eres la mujer con la que mi vida cambió. Saber que estás conmigo es lo que mayor orgullo produce en mi vida.
+    </p>
+    <br/>
+    <p>
+      Quiero que esto sea el inicio de meses, años de alegría que pienso pasar contigo, mi flaca hermosa. Eres lo todo en mi vida, eres lo más cercano que yo voy a estar del cielo.
+    </p>
+    <br/>
+    <p>
+      <strong style="font-style:normal; color:#8b3a3a;">Te amo demasiado. Nunca dudes de eso.</strong>
+    </p>
+    <p class="letter-ps">PD: la física te la doy cuando nos veamos.</p>
+    <div class="letter-sign">Con todo mi amor:3</div>
+  </div>
+</div>
+
+<script>
+  /* ── STARS ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random() * 100}%;
+      left:${Math.random() * 100}%;
+      animation-delay:${Math.random() * 3}s;
+      animation-duration:${2 + Math.random() * 3}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── SUN RAYS ── */
+  const raysEl = document.getElementById('rays');
+  for (let i = 0; i < 12; i++) {
+    const r = document.createElement('div');
+    r.className = 'ray';
+    r.style.transform = `rotate(${i * 30}deg)`;
+    raysEl.appendChild(r);
+  }
+
+  /* ── FIREFLIES ── */
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    const dx = (Math.random() - 0.5) * 120;
+    const dy = -(20 + Math.random() * 60);
+    f.style.cssText = `
+      left:${5 + Math.random() * 90}%;
+      bottom:${Math.random() * 22}%;
+      --dx:${dx}px;
+      --dy:${dy}px;
+      animation-duration:${4 + Math.random() * 6}s;
+      animation-delay:${Math.random() * 5}s;
+    `;
+    document.body.appendChild(f);
+  }
+
+  /* ── LETTER ── */
+  function openLetter() {
+    document.getElementById('overlay').classList.add('open');
+    spawnHearts();
+  }
+  function closeLetter() {
+    document.getElementById('overlay').classList.remove('open');
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('overlay')) closeLetter();
+  }
+
+  /* ── HEARTS ── */
+  function spawnHearts() {
+    const emojis = ['♡','❤','💕','🌸','✨','💫','🌹'];
+    for (let i = 0; i < 24; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-fall';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.cssText = `
+          left:${Math.random() * 100}vw;
+          animation-duration:${2.5 + Math.random() * 3}s;
+          animation-delay:${Math.random() * 0.8}s;
+          font-size:${0.9 + Math.random() * 1.2}rem;
+          opacity:1;
+        `;
+        document.body.appendChild(h);
+        h.addEventListener('animationend', () => h.remove());
+      }, i * 80);
+    }
+  }
+</script>
+</body>
+</html>
